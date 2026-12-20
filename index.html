@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>말랑뽁 놀이터</title>
+<meta name="description" content="뽁뽁이, 팝잇, 슬라임, 지퍼, 마시멜로, 모래 긁기까지. 휴대폰으로 만지면 기분 좋아지는 귀여운 촉감 놀이 모음. 설치 없이 바로 놀아요.">
+<meta name="claude:search" content="휴대폰으로 만졌을 때 기분 좋은 촉감 장난감을 모아둔 귀여운 파스텔톤 놀이터 사이트. 메인 메뉴에서 놀이를 골라 들어가고, 지퍼 속 친구를 모으는 도감과 콤보·축하 효과가 있다. 놀이를 골라 들어가면 뽁뽁이, 팝잇, 말랑 젤리, 통통 공, 딸깍 버튼, 틱틱 다이얼, 도장, 슬라임, 지퍼, 마시멜로 늘리기, 모래 긁기를 소리와 진동과 함께 즐기고, 아래에 추천 놀이가 나온다. 피젯 토이, 스트레스 해소 장난감 모음.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="band top">
+  <div class="wrap bar">
+    <a class="logo" href="#">말랑뽁</a>
+    <div class="tools">
+      <span class="count"><span id="count">콕콕 0번</span><span class="pg" title="1000번마다 축하"><i id="pgb"></i></span></span>
+      <button class="tg" id="snd" aria-pressed="true">소리</button>
+      <button class="tg" id="vib" aria-pressed="true">진동</button>
+    </div>
+  </div>
+  <div class="wrap hero" id="hero">
+    <svg class="mascot" viewBox="0 0 200 170" aria-hidden="true">
+      <ellipse cx="100" cy="158" rx="70" ry="9" fill="#e8a9bd" opacity=".55"/>
+      <path class="mbody" d="M100 22c46 0 78 40 78 82 0 32-24 50-78 50s-78-18-78-50c0-42 32-82 78-82z" fill="#ff9dbb" stroke="#3b2a2f" stroke-width="5" stroke-linejoin="round"/>
+      <ellipse cx="66" cy="56" rx="18" ry="9" fill="#fff" opacity=".75" transform="rotate(-28 66 56)"/>
+      <g class="eyes"><circle cx="70" cy="96" r="6.5" fill="#3b2a2f"/><circle cx="130" cy="96" r="6.5" fill="#3b2a2f"/></g>
+      <ellipse cx="54" cy="114" rx="13" ry="7" fill="#ff6f9c" opacity=".5"/><ellipse cx="146" cy="114" rx="13" ry="7" fill="#ff6f9c" opacity=".5"/>
+      <path d="M48 118l4-8M54 118l4-8M60 118l4-8M140 118l4-8M146 118l4-8M152 118l4-8" stroke="#d93f72" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M92 114l8-9 8 9" fill="none" stroke="#3b2a2f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div>
+      <h1>말랑뽁 놀이터</h1>
+      <p>만지면 기분 좋아지는 것들을 모아뒀어요. 마음에 드는 놀이를 골라 들어가 보세요.</p>
+    </div>
+  </div>
+</header>
+
+<!-- 메인 메뉴 -->
+<main class="band" id="menu">
+  <div class="wrap">
+    <h2 class="sec">오늘은 뭘 만져볼까?</h2>
+    <div class="tiles" id="tiles"></div>
+    <div class="ad" data-slot="menuMid" hidden></div>
+    <section class="dexwrap">
+      <div class="dexhead"><h2 class="sec">친구 도감 <span id="dexN">0/10</span></h2><button class="btn" id="dexGo">지퍼 열러 가기</button></div>
+      <p class="hint">지퍼를 끝까지 열 때마다 친구가 나와요. 모두 모아보세요!</p>
+      <div class="dex" id="dex"></div>
+    </section>
+    <section class="about-site">
+      <h2 class="sec">말랑뽁 놀이터는요</h2>
+      <p>말랑뽁 놀이터는 휴대폰 화면을 만졌을 때 기분이 좋아지는 촉감 놀이를 모아둔 곳이에요. 뽁뽁이를 터뜨리고, 젤리를 꾹 누르고, 슬라임을 휘젓고, 모래를 사각사각 긁어보세요. 설치도 회원가입도 없이 브라우저에서 바로 놀 수 있어요.</p>
+      <p>모든 놀이는 소리와 진동이 함께 나도록 만들었어요. 손끝에 닿는 작은 반응이 쌓이면 마음이 차분해지고, 쉬는 시간이나 잠들기 전에 잠깐 머리를 비우기에도 좋아요. 두 손가락으로 동시에 만져도 되고, 놀이마다 전체화면으로 크게 즐길 수 있어요.</p>
+      <p>지퍼를 열 때마다 나오는 친구를 도감에 모으고, 직접 그린 나만의 캐릭터를 놀이 속에 등장시켜 보세요. 기록과 그림은 서버로 보내지 않고 내 기기 안에만 저장돼요.</p>
+    </section>
+    <div class="ad" data-slot="menuBottom" hidden></div>
+  </div>
+</main>
+
+<!-- 놀이 화면 -->
+<main class="band" id="play" hidden>
+  <div class="wrap stage">
+    <a class="back" href="#">← 놀이 목록</a>
+
+    <section class="toy" id="t-bubble" hidden>
+      <h2>뽁뽁이</h2>
+      <p class="hint">하나씩 톡톡 터뜨려요. 다 터뜨리면 새 걸로 바꿔줘요.</p>
+      <div class="sheet"><div class="bw" id="bw"></div></div>
+      <div class="row"><span class="meta" id="bwLeft">30개 남음</span><button class="btn" id="bwNew">새 뽁뽁이</button></div>
+    </section>
+
+    <section class="toy" id="t-popit" hidden>
+      <h2>팝잇</h2>
+      <p class="hint">꾹 누르면 쏙 들어가요. 전부 누르면 뒤집어져요.</p>
+      <div class="pi" id="pi"></div>
+      <div class="row"><span class="meta" id="piLeft">36개 남음</span><button class="btn" id="piFlip">뒤집기</button></div>
+    </section>
+
+    <section class="toy" id="t-jelly" hidden>
+      <h2>말랑 젤리</h2>
+      <p class="hint">콕 찌르거나 잡고 쭉 늘려보세요. 놓으면 출렁.</p>
+      <canvas class="cv jc" id="jc" aria-label="말랑한 젤리"></canvas>
+      <div class="row"><span class="meta" id="jFlavor">딸기맛</span><button class="btn" id="jNext">맛 바꾸기</button></div>
+    </section>
+
+    <section class="toy" id="t-balls" hidden>
+      <h2>통통 공</h2>
+      <p class="hint">빈 곳을 누르면 공이 생겨요. 공을 잡아서 휙 던져보세요.</p>
+      <canvas class="cv bc" id="bc" aria-label="튀는 공 상자"></canvas>
+      <div class="row"><span class="meta" id="bCount">공 0개</span><button class="btn" id="bClear">비우기</button></div>
+    </section>
+
+    <section class="toy" id="t-clicky" hidden>
+      <h2>딸깍 버튼</h2>
+      <p class="hint">스위치는 딸깍, 키캡은 찰칵, 큰 버튼은 꾹.</p>
+      <div class="cl">
+        <div class="sws">
+          <button class="sw" role="switch" aria-checked="false" aria-label="스위치 1" style="--c:#ff8fb1"><b></b></button>
+          <button class="sw" role="switch" aria-checked="true" aria-label="스위치 2" style="--c:#7fdcbc"><b></b></button>
+          <button class="sw" role="switch" aria-checked="false" aria-label="스위치 3" style="--c:#8ccaff"><b></b></button>
+        </div>
+        <div class="keys">
+          <button class="key" style="--c:#ffd6e3">말</button>
+          <button class="key" style="--c:#fff1c2">랑</button>
+          <button class="key" style="--c:#d4f5e8">뽁</button>
+          <button class="key" style="--c:#dcecff">!</button>
+        </div>
+        <div class="bigwrap"><button class="big" id="big">꾹</button></div>
+      </div>
+    </section>
+
+    <section class="toy" id="t-dial" hidden>
+      <h2>틱틱 다이얼</h2>
+      <p class="hint">손잡이를 잡고 빙글 돌려요. 한 칸마다 틱.</p>
+      <div class="dw">
+        <div class="dots" id="dots"></div>
+        <div class="knob" id="knob" tabindex="0" role="slider" aria-label="다이얼" aria-valuemin="0" aria-valuemax="18" aria-valuenow="6"><span></span></div>
+      </div>
+      <div class="row"><span class="meta" id="dVal">6칸</span><span class="meta">끝까지 가면 툭</span></div>
+    </section>
+
+    <section class="toy" id="t-stamp" hidden>
+      <h2>도장 쾅</h2>
+      <p class="hint">종이 아무 데나 눌러서 쾅 찍어요.</p>
+      <div class="picks" id="picks">
+        <button class="pick" data-s="heart" aria-pressed="true">하트</button>
+        <button class="pick" data-s="star" aria-pressed="false">별</button>
+        <button class="pick" data-s="flower" aria-pressed="false">꽃</button>
+        <button class="pick" data-s="paw" aria-pressed="false">발바닥</button>
+      </div>
+      <div class="paper" id="paper"></div>
+      <div class="row"><span class="meta" id="stCount">0개 찍음</span><button class="btn" id="stClear">새 종이</button></div>
+    </section>
+
+    <section class="toy" id="t-slime" hidden>
+      <h2>슬라임</h2>
+      <p class="hint">손가락으로 슬라임 속을 휘저어 보세요. 지나간 자리는 천천히 메워져요.</p>
+      <canvas class="cv sc" id="sc" aria-label="쭉 늘어나는 슬라임"></canvas>
+      <div class="row"><span class="meta" id="sName">버블껌 슬라임</span><button class="btn" id="sNext">색 바꾸기</button></div>
+    </section>
+
+    <section class="toy" id="t-zipper" hidden>
+      <h2>지퍼</h2>
+      <p class="hint">손잡이를 잡고 아래로 쭈욱. 다시 올리면 지익.</p>
+      <canvas class="cv zc" id="zc" aria-label="열고 닫는 지퍼"></canvas>
+      <div class="row"><span class="meta" id="zState">조금 열림</span><span class="meta">끝까지 열면 친구가 나와요</span></div>
+    </section>
+
+    <section class="toy" id="t-mallow" hidden>
+      <h2>마시멜로</h2>
+      <p class="hint">끝을 잡고 쭈욱 당기면 양옆으로 늘어나요. 두 손가락으로 양쪽을 잡아당겨도 돼요.</p>
+      <canvas class="cv mc" id="mc" aria-label="말랑한 마시멜로"></canvas>
+      <div class="row"><span class="meta" id="mCount">0번 쭉</span><button class="btn" id="mShake">설탕 뿌리기</button></div>
+    </section>
+
+    <section class="toy" id="t-maker" hidden>
+      <h2>나만의 캐릭터</h2>
+      <p class="hint">그림판처럼 그려서 저장하면 지퍼 속 친구와 통통 공으로 나와요. 512×512 PNG 이미지로 저장하고 다시 올릴 수 있어요.</p>
+      <div class="picks" id="mkTools">
+        <button class="pick" data-t="pen" aria-pressed="true">펜</button>
+        <button class="pick" data-t="fill" aria-pressed="false">채우기</button>
+        <button class="pick" data-t="eraser" aria-pressed="false">지우개</button>
+        <span class="sizes"><button class="pick dotb" data-s="6" aria-pressed="false" aria-label="가늘게"><i style="--d:6px"></i></button><button class="pick dotb" data-s="14" aria-pressed="true" aria-label="보통"><i style="--d:11px"></i></button><button class="pick dotb" data-s="28" aria-pressed="false" aria-label="굵게"><i style="--d:18px"></i></button></span>
+      </div>
+      <div class="swrow" id="mkCols"></div>
+      <div class="mkwrap"><canvas class="cv mkc" id="mkc" width="512" height="512" aria-label="캐릭터 그림판"></canvas></div>
+      <div class="picks"><button class="btn" id="mkUndo">되돌리기</button><button class="btn" id="mkClear">새 종이</button></div>
+      <details class="mkmore"><summary>밑그림 몸통 고르기</summary><div class="picks" id="mkBases"></div></details>
+      <details class="mkmore"><summary>얼굴 스티커 붙이기</summary><div class="picks" id="mkFaces"></div></details>
+      <div class="mkname"><label for="mkName">이름</label><input id="mkName" maxlength="8" placeholder="내 친구" autocomplete="off"></div>
+      <div class="picks mkacts">
+        <button class="btn go" id="mkSave">저장하고 놀이에 넣기</button>
+        <button class="btn" id="mkExport">이미지로 저장</button>
+        <label class="btn up">이미지 올리기<input type="file" id="mkFile" accept="image/png,image/jpeg,image/webp" hidden></label>
+      </div>
+      <p class="meta" id="mkMsg" role="status" aria-live="polite">규격: 512×512 픽셀 PNG, 배경은 투명. 다른 크기도 자동으로 맞춰줘요.</p>
+      <div class="minehead"><b>내 캐릭터</b> <span id="mineN">0/6</span></div>
+      <div class="mine" id="mine"></div>
+    </section>
+
+    <section class="toy" id="t-sand" hidden>
+      <h2>모래 긁기</h2>
+      <p class="hint">손가락으로 사각사각 긁어서 홈을 파보세요. 갈퀴로 줄무늬도 그려요.</p>
+      <div class="picks" id="sdTools">
+        <button class="pick" data-t="finger" aria-pressed="true">손가락</button>
+        <button class="pick" data-t="rake" aria-pressed="false">갈퀴</button>
+        <button class="btn" id="sdNext">색 바꾸기</button>
+      </div>
+      <canvas class="cv sdc" id="sdc" aria-label="긁을 수 있는 모래"></canvas>
+      <div class="row"><span class="meta" id="sdName">포근 베이지 모래</span><button class="btn" id="sdFlat">평평하게</button></div>
+    </section>
+  </div>
+
+  <div class="wrap recs">
+    <h2 class="sec">이것도 만져볼래요?</h2>
+    <div class="tiles" id="recs"></div>
+    <section class="about-toy" id="aboutToy" aria-live="off"></section>
+    <div class="ad" data-slot="recs" hidden></div>
+  </div>
+</main>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p>무음 모드에서도 소리가 나도록 해뒀어요. 조용히 하고 싶으면 위의 소리 버튼을 눌러 끄세요. 진동 버튼을 누르면 세기가 강, 중, 약, 끔 순서로 바뀌어요. 휴대폰 진동을 켜두면 손맛이 훨씬 좋아요.</p>
+    <nav class="flinks"><a href="privacy.html">개인정보처리방침</a></nav>
+    <p class="logo small">말랑뽁</p>
+  </div>
+</footer>
+
+<div class="intro" id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="introT">
+  <div class="ic">
+    <svg viewBox="0 0 120 120" aria-hidden="true" class="phone">
+      <g class="wig"><rect x="38" y="16" width="44" height="80" rx="12" fill="#fff" stroke="#3b2a2f" stroke-width="4"/><rect x="45" y="27" width="30" height="52" rx="5" fill="#ffd3e2"/>
+      <circle cx="53" cy="48" r="3" fill="#3b2a2f"/><circle cx="67" cy="48" r="3" fill="#3b2a2f"/><path d="M57 57l3-3.5 3 3.5" stroke="#3b2a2f" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <path d="M26 40q-8 16 0 32M16 34q-12 22 0 44M94 40q8 16 0 32M104 34q12 22 0 44" stroke="#ff6f9c" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+    <h2 id="introT">진동을 켜고 즐기면 더 재밌어요!</h2>
+    <p>휴대폰 진동과 소리를 켜두면 뽁뽁, 딸깍 손맛이 훨씬 살아나요.</p>
+    <button class="btn go" id="introOk">좋아요!</button>
+  </div>
+</div>
+<div class="intro" id="imgModal" hidden role="dialog" aria-modal="true" aria-labelledby="imgT">
+  <div class="ic">
+    <h2 id="imgT">내 캐릭터 이미지</h2>
+    <img id="imgOut" class="imgout" alt="내가 그린 캐릭터">
+    <p>512×512 PNG예요. 버튼으로 내려받거나, 휴대폰에서는 그림을 길게 눌러 사진에 저장하세요.</p>
+    <div class="picks" style="justify-content:center"><a class="btn go" id="imgDl" download="character_512.png">내려받기</a><button class="btn" id="imgClose">닫기</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="fxc" aria-hidden="true"></canvas>
+<label id="hapl" class="hap" aria-hidden="true"><input type="checkbox" switch id="hap" tabindex="-1"></label>
+
+<script src="app.js"></script>
+<script src="ads.js"></script>
+</body>
+</html>
