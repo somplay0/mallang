@@ -1740,6 +1740,14 @@ const fsChange = () => { if (!(document.fullscreenElement || document.webkitFull
 document.addEventListener('fullscreenchange', fsChange); document.addEventListener('webkitfullscreenchange', fsChange);
 addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('fs')) setFs(false); });
 addEventListener('hashchange', () => { if (document.body.classList.contains('fs')) setFs(false); });
+/* 놀이를 만지는 동안 화면이 같이 움직이지 않게 (카카오톡 같은 앱 속 브라우저는 CSS만으로는 안 막혀요) */
+{
+  const PLAY = '.cv, .dw, .sheet, .pi, .paper, .cl';
+  const onPlay = e => e.target instanceof Element && e.target.closest(PLAY);
+  document.addEventListener('touchmove', e => { if (onPlay(e) && e.cancelable) e.preventDefault(); }, { passive: false });
+  // 캔버스는 누르는 순간부터 막아요: 길게 누르기 메뉴, 두 번 탭 확대, 당겨서 새로고침도 같이 막혀요
+  document.addEventListener('touchstart', e => { if (e.target instanceof Element && e.target.closest('.cv') && e.cancelable) e.preventDefault(); }, { passive: false });
+}
 addEventListener('hashchange', route);
 route();
 // 처음 오면: 진동 켜고 즐기라는 안내
