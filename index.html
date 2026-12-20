@@ -4,12 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>말랑뽁 놀이터</title>
-<meta name="description" content="뽁뽁이, 팝잇, 슬라임, 지퍼, 마시멜로, 모래 긁기까지. 휴대폰으로 만지면 기분 좋아지는 귀여운 촉감 놀이 모음. 설치 없이 바로 놀아요.">
-<meta name="claude:search" content="휴대폰으로 만졌을 때 기분 좋은 촉감 장난감을 모아둔 귀여운 파스텔톤 놀이터 사이트. 메인 메뉴에서 놀이를 골라 들어가고, 지퍼 속 친구를 모으는 도감과 콤보·축하 효과가 있다. 놀이를 골라 들어가면 뽁뽁이, 팝잇, 말랑 젤리, 통통 공, 딸깍 버튼, 틱틱 다이얼, 도장, 슬라임, 지퍼, 마시멜로 늘리기, 모래 긁기를 소리와 진동과 함께 즐기고, 아래에 추천 놀이가 나온다. 피젯 토이, 스트레스 해소 장난감 모음.">
+<meta name="description" content="뽁뽁이, 팝잇, 슬라임부터 친구 합치기, 말랑 건반까지. 만지면 기분 좋아지는 촉감 놀이 16가지. 미션으로 별을 모으고 나만의 테마로 꾸며요.">
+<meta name="theme-color" content="#ffd3e2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pro.css">
 </head>
 <body>
 
@@ -18,8 +22,9 @@
     <a class="logo" href="#">말랑뽁</a>
     <div class="tools">
       <span class="count"><span id="count">콕콕 0번</span><span class="pg" title="1000번마다 축하"><i id="pgb"></i></span></span>
-      <button class="tg" id="snd" aria-pressed="true">소리</button>
-      <button class="tg" id="vib" aria-pressed="true">진동</button>
+      <a class="coin" href="#shop" aria-label="내 별, 꾸미기로 가기"><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path fill="#ffc93d" stroke="#e0a21a" stroke-width="5" stroke-linejoin="round" d="M50 7l12.6 27.4 30 3.2-22.4 20.2 6.4 29.6L50 72.2 23.4 87.4l6.4-29.6L7.4 37.6l30-3.2z"/></svg><b class="coinN">0</b></a>
+      <button class="tg ictg" id="snd" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4z"/><path class="wv" d="M15.500 9q2 3 0 6M18 6.500q4 5.500 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+      <button class="tg ictg" id="vib" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.500" y="4" width="7" height="16" rx="2"/><path class="l1" d="M5.500 9.500v5M18.500 9.500v5"/><path class="l2" d="M2.500 8v8M21.500 8v8"/><path class="off" d="M3 3l18 18"/></svg></button>
     </div>
   </div>
   <div class="wrap hero" id="hero">
@@ -39,24 +44,73 @@
   </div>
 </header>
 
-<!-- 메인 메뉴 -->
-<main class="band" id="menu">
+<main class="band view" id="v-home">
   <div class="wrap">
+    <a class="today" href="#missions"><span><b id="tdStreak"></b><small id="tdMs"></small></span><span class="tdp" id="tdDots" aria-hidden="true"></span><span class="go2">미션 보기</span></a>
     <h2 class="sec">오늘은 뭘 만져볼까?</h2>
+    <div class="picks filt" id="filt"></div>
     <div class="tiles" id="tiles"></div>
     <div class="ad" data-slot="menuMid" hidden></div>
-    <section class="dexwrap">
-      <div class="dexhead"><h2 class="sec">친구 도감 <span id="dexN">0/10</span></h2><button class="btn" id="dexGo">지퍼 열러 가기</button></div>
-      <p class="hint">지퍼를 끝까지 열 때마다 친구가 나와요. 모두 모아보세요!</p>
-      <div class="dex" id="dex"></div>
-    </section>
     <section class="about-site">
       <h2 class="sec">말랑뽁 놀이터는요</h2>
       <p>말랑뽁 놀이터는 휴대폰 화면을 만졌을 때 기분이 좋아지는 촉감 놀이를 모아둔 곳이에요. 뽁뽁이를 터뜨리고, 젤리를 꾹 누르고, 슬라임을 휘젓고, 모래를 사각사각 긁어보세요. 설치도 회원가입도 없이 브라우저에서 바로 놀 수 있어요.</p>
       <p>모든 놀이는 소리와 진동이 함께 나도록 만들었어요. 손끝에 닿는 작은 반응이 쌓이면 마음이 차분해지고, 쉬는 시간이나 잠들기 전에 잠깐 머리를 비우기에도 좋아요. 두 손가락으로 동시에 만져도 되고, 놀이마다 전체화면으로 크게 즐길 수 있어요.</p>
+      <p>친구 합치기와 번쩍 뽁뽁처럼 점수를 겨루는 놀이, 직접 연주하고 녹음하는 말랑 건반, 천천히 쉬어가는 숨쉬기 구슬도 있어요. 놀면서 별을 모아 색 테마와 소리를 바꿔보세요.</p>
       <p>지퍼를 열 때마다 나오는 친구를 도감에 모으고, 직접 그린 나만의 캐릭터를 놀이 속에 등장시켜 보세요. 기록과 그림은 서버로 보내지 않고 내 기기 안에만 저장돼요.</p>
     </section>
     <div class="ad" data-slot="menuBottom" hidden></div>
+  </div>
+</main>
+
+<main class="band view" id="v-missions" hidden>
+  <div class="wrap narrow">
+    <h2 class="sec">오늘의 미션</h2>
+    <p class="hint">매일 자정에 새 미션 3개로 바뀌어요. 별은 꾸미기에서 써요.</p>
+    <ul class="mslist" id="msList"></ul>
+    <section class="streak"><div><small>연속으로 놀러 온 날</small><b id="stN">0일</b><p id="stMsg"></p></div><div class="stdays" id="stDays" aria-hidden="true"></div></section>
+    <h2 class="sec">업적 <span class="acc" id="achN"></span></h2>
+    <div class="achs" id="achs"></div>
+  </div>
+</main>
+
+<main class="band view" id="v-dex" hidden>
+  <div class="wrap">
+    <div class="dexhead"><h2 class="sec">친구 도감 <span id="dexN">0/18</span></h2><button class="btn" id="dexGo">지퍼 열러 가기</button></div>
+    <p class="hint">지퍼를 끝까지 열 때마다 친구가 나와요. 레어 친구는 아주 가끔 나타나요!</p>
+    <div class="dex" id="dexBox"></div>
+    <div class="dexhead mt"><h2 class="sec">내가 그린 친구</h2><a class="btn" href="#maker">그리러 가기</a></div>
+    <div class="dex" id="dexMine"></div>
+  </div>
+</main>
+
+<main class="band view" id="v-shop" hidden>
+  <div class="wrap">
+    <div class="dexhead"><h2 class="sec">꾸미기</h2><span class="coin big2"><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path fill="#ffc93d" stroke="#e0a21a" stroke-width="5" stroke-linejoin="round" d="M50 7l12.6 27.4 30 3.2-22.4 20.2 6.4 29.6L50 72.2 23.4 87.4l6.4-29.6L7.4 37.6l30-3.2z"/></svg><b class="coinN">0</b></span></div>
+    <p class="hint">콕콕 40번마다 별 1개, 미션과 업적으로는 더 많이 모여요.</p>
+    <div id="shopBox"></div>
+  </div>
+</main>
+
+<main class="band view" id="v-me" hidden>
+  <div class="wrap narrow">
+    <h2 class="sec">내 기록</h2>
+    <div class="tiles4" id="tiles4"></div>
+    <section class="card"><h3 class="sub">최근 14일 콕콕</h3>
+      <div class="chart" id="chart"></div>
+      <details class="mkmore"><summary>표로 보기</summary><table class="tbl" id="chartT"></table></details>
+    </section>
+    <section class="card"><h3 class="sub">많이 만진 놀이</h3><ol class="fav" id="fav"></ol></section>
+    <h2 class="sec mt">설정</h2>
+    <section class="card sets">
+      <label class="set"><span>소리 크기</span><input type="range" id="vol" min="0" max="100" step="5"><output id="volN"></output></label>
+      <label class="set"><span>화면 효과 줄이기<small>꽃가루와 움직임을 줄여요</small></span><input type="checkbox" id="calm"></label>
+    </section>
+    <section class="card"><h3 class="sub">기록 옮기기</h3>
+      <p class="hint">기록은 이 기기에만 있어요. 백업 파일로 저장해 두면 다른 기기에서 이어서 놀 수 있어요.</p>
+      <div class="picks"><button class="btn" id="bkSave">백업 저장</button><label class="btn up">백업 불러오기<input type="file" id="bkFile" accept="application/json,.json" class="sr"></label><button class="btn go sm" id="bkGo" hidden>이 백업으로 바꾸기</button></div>
+      <p class="meta" id="bkMsg" role="status"></p>
+      <button class="btn warn" id="wipe">기록 모두 지우기</button>
+    </section>
   </div>
 </main>
 
@@ -67,7 +121,7 @@
 
     <section class="toy" id="t-bubble" hidden>
       <h2>뽁뽁이</h2>
-      <p class="hint">하나씩 톡톡 터뜨려요. 다 터뜨리면 새 걸로 바꿔줘요.</p>
+      <p class="hint">하나씩 톡톡, 또는 손가락으로 쓱 문질러 터뜨려요. 다 터뜨리면 새 걸로 바꿔줘요.</p>
       <div class="sheet"><div class="bw" id="bw"></div></div>
       <div class="row"><span class="meta" id="bwLeft">30개 남음</span><button class="btn" id="bwNew">새 뽁뽁이</button></div>
     </section>
@@ -192,6 +246,50 @@
       <canvas class="cv sdc" id="sdc" aria-label="긁을 수 있는 모래"></canvas>
       <div class="row"><span class="meta" id="sdName">포근 베이지 모래</span><button class="btn" id="sdFlat">평평하게</button></div>
     </section>
+
+    <section class="toy" id="t-merge" hidden>
+      <h2>친구 합치기</h2>
+      <p class="hint">손가락으로 자리를 정하고 떼면 떨어져요. 같은 친구끼리 닿으면 더 큰 친구가 돼요. 점선을 넘으면 끝!</p>
+      <canvas class="cv mgc" id="mgc" tabindex="0" role="application" aria-label="친구 합치기. 왼쪽 오른쪽 화살표로 옮기고 스페이스로 떨어뜨려요"></canvas>
+      <div class="row"><span class="meta"><b class="score" id="mgScore">0점</b> <span id="mgBest"></span></span><button class="btn" id="mgNew">새로 시작</button></div>
+    </section>
+
+    <section class="toy" id="t-rush" hidden>
+      <h2>번쩍 뽁뽁</h2>
+      <p class="hint">30초 동안 반짝이는 뽁뽁이만 톡! 황금은 3점, 뾰족이를 누르면 3점이 깎여요.</p>
+      <div class="rtime"><i id="ruT"></i></div>
+      <div class="rush" id="rushBox"></div>
+      <div class="row"><span class="meta"><b class="score" id="ruScore">0점</b> <span id="ruBest"></span></span><button class="btn go sm" id="ruGo">시작!</button></div>
+    </section>
+
+    <section class="toy" id="t-piano" hidden>
+      <h2>말랑 건반</h2>
+      <p class="hint">톡톡 누르거나 쓱 문질러 연주해요. 컴퓨터에서는 숫자 1~8 키도 돼요.</p>
+      <div class="picks" id="pnInst">
+        <button class="pick" data-p="box" aria-pressed="true">오르골</button>
+        <button class="pick" data-p="mallet" aria-pressed="false">실로폰</button>
+        <button class="pick" data-p="jelly" aria-pressed="false">젤리</button>
+        <button class="pick" data-p="synth" aria-pressed="false">오락기</button>
+      </div>
+      <div class="piano" id="pianoBox"></div>
+      <p class="meta pnm" id="pnMsg" role="status"></p>
+      <div class="picks"><button class="btn" id="pnRec" aria-pressed="false">● 녹음</button><button class="btn" id="pnPlay">▶ 반복 재생</button></div>
+      <h3 class="sub">따라 치기</h3>
+      <div class="picks" id="pnSongs"></div>
+    </section>
+
+    <section class="toy" id="t-breathe" hidden>
+      <h2>숨쉬기 구슬</h2>
+      <p class="hint">구슬이 커지면 들이마시고, 작아지면 내쉬어요. 힘들면 언제든 편하게 쉬어요.</p>
+      <div class="picks" id="brModes">
+        <button class="pick" data-m="easy" aria-pressed="true">편안하게 4·6</button>
+        <button class="pick" data-m="box" aria-pressed="false">네모 4·4·4·4</button>
+        <button class="pick" data-m="deep" aria-pressed="false">깊게 4·7·8</button>
+      </div>
+      <canvas class="cv brc" id="brc" aria-label="커졌다 작아지는 숨쉬기 구슬"></canvas>
+      <span class="sr" id="brSay" role="status" aria-live="polite"></span>
+      <div class="row"><span class="meta" id="brN">0번 숨쉬었어요</span><button class="btn go sm" id="brGo">시작하기</button></div>
+    </section>
   </div>
 
   <div class="wrap recs">
@@ -204,11 +302,18 @@
 
 <footer class="band foot">
   <div class="wrap">
-    <p>무음 모드에서도 소리가 나도록 해뒀어요. 조용히 하고 싶으면 위의 소리 버튼을 눌러 끄세요. 진동 버튼을 누르면 세기가 강, 중, 약, 끔 순서로 바뀌어요. 휴대폰 진동을 켜두면 손맛이 훨씬 좋아요.</p>
+    <p>무음 모드에서도 소리가 나요. 조용히 하고 싶으면 위의 스피커 버튼을 눌러 끄세요. 그 옆 진동 버튼을 누르면 세기가 강, 중, 약, 끔 순서로 바뀌어요.</p>
     <nav class="flinks"><a href="https://somplay0.github.io/">솜플레이 다른 놀이</a> · <a href="privacy.html">개인정보처리방침</a></nav>
-    <p class="logo small">말랑뽁</p>
   </div>
 </footer>
+
+<nav class="nav" id="nav" aria-label="메뉴">
+  <a href="#" data-v=""><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 19z"/><path d="M9.500 14.500q2.500 2.500 5 0"/></svg><span>놀이</span></a>
+  <a href="#missions" data-v="missions"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500"/><path d="M8.500 12.200l2.500 2.500 4.800-5"/></svg><span>미션</span><em id="navDot" hidden></em></a>
+  <a href="#dex" data-v="dex"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.500q4-2 8 0 4-2 8 0v13q-4-2-8 0-4-2-8 0z"/><path d="M12 5.500v13"/></svg><span>도감</span></a>
+  <a href="#shop" data-v="shop"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.500a8.500 8.500 0 1 0 0 17c1.600 0 2-1 1.500-2.200-.6-1.500.3-2.800 2-2.800h2.300c1.700 0 2.700-1.300 2.700-3.500 0-4.700-3.800-8.500-8.500-8.500z"/><path d="M8 11h.01M11 7.500h.01M15.500 8.500h.01"/></svg><span>꾸미기</span></a>
+  <a href="#me" data-v="me"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg><span>기록</span></a>
+</nav>
 
 <div class="intro" id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="introT">
   <div class="ic">
@@ -234,7 +339,14 @@
 <canvas id="fxc" aria-hidden="true"></canvas>
 <label id="hapl" class="hap" aria-hidden="true"><input type="checkbox" switch id="hap" tabindex="-1"></label>
 
-<script src="app.js"></script>
+<script src="js/core.js"></script>
+<script src="js/friends.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/toys-click.js"></script>
+<script src="js/maker.js"></script>
+<script src="js/toys-soft.js"></script>
+<script src="js/games.js"></script>
+<script src="js/app.js"></script>
 <script src="ads.js"></script>
 </body>
 </html>

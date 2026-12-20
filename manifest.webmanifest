@@ -1,0 +1,11 @@
+{
+  "name": "말랑뽁 놀이터", "short_name": "말랑뽁", "lang": "ko",
+  "description": "만지면 기분 좋아지는 촉감 놀이 모음",
+  "start_url": "./", "scope": "./", "display": "standalone",
+  "background_color": "#ffe8f0", "theme_color": "#ffd3e2",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
